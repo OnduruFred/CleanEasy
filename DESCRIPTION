@@ -1,0 +1,32 @@
+Package: CleanEasy
+Type: Package
+Title: Clean your data set with Ease
+Version: 1.1.2
+Author: Dr.Fredrick Omondi Onduru
+Maintainer: The package maintainer <fredrickonduru@gmail.com>
+Description: This package is designed to streamline complex data workflows by enabling users to run multiple scripts, load and manage diverse datasets, and retrieve data directly from REDCap using API integration. It also supports efficient data cleaning and merging across sources, culminating in the generation of clear, insightful visualizations to aid analysis and reporting.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Imports: 
+    REDCapR,
+    dplyr,
+    labelled,
+    purrr,
+    here,
+    janitor,
+    ggpubr,
+    tidyverse,
+    tidyr,
+    dplyr,
+    knitr,
+    stringr,
+    ggplot2,
+    rlang,
+    epitools, 
+    scales,
+    tibble
+RoxygenNote: 7.3.3
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
