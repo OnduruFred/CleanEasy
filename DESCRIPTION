@@ -25,7 +25,8 @@ Imports:
     rlang,
     epitools, 
     scales,
-    tibble
+    tibble,
+    openxlsx
 RoxygenNote: 7.3.3
 Suggests: 
     testthat (>= 3.0.0)
