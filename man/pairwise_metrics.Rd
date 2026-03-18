@@ -11,24 +11,31 @@ pairwise_metrics(data)
 }
 \value{
 A tibble containing pairwise results with columns:
-  - Var1, Var2
-  - Observed (joint probability)
-  - Expected (joint probability)
-  - OE_Ratio (observed-to-expected ratio)
-  - Jaccard (similarity coefficient)
+  - \code{Var1}, \code{Var2}: Variable names
+  - \code{Observed}: Raw observed co-occurrence count
+  - \code{Expected}: Raw expected co-occurrence count (under independence)
+  - \code{Observed (joint probability)}: Observed joint probability
+  - \code{Expected (joint probability)}: Expected joint probability
+  - \code{OE_Ratio}: Observed-to-expected ratio
+  - \code{OE_CI_Lower}, \code{OE_CI_Upper}: 95% CI for O/E ratio (Garwood exact Poisson method)
+  - \code{P_Value}: Two-sided p-value from [stats::poisson.test()] testing O/E = 1
+  - \code{Jaccard}: Jaccard similarity coefficient
 }
 \description{
 This function computes observed and expected joint probabilities,
-the observed-to-expected ratio, and the Jaccard similarity coefficient
-for all unique pairs of binary (0/1) variables in a data frame.
+the observed-to-expected (O/E) ratio, 95% confidence intervals for the O/E
+ratio using the exact Garwood-Poisson method via [stats::poisson.test()],
+a two-sided p-value testing whether O/E differs from 1 (i.e., independence),
+and the Jaccard similarity coefficient for all unique pairs of binary (0/1)
+variables in a data frame.
 }
 \examples{
 # Example usage:
 set.seed(123)
 df <- data.frame(
-  HIV = rbinom(100, 1, 0.25),
-  Malaria = rbinom(100, 1, 0.35),
-  Anemia = rbinom(100, 1, 0.40)
+  HIV      = rbinom(100, 1, 0.25),
+  Malaria  = rbinom(100, 1, 0.35),
+  Anemia   = rbinom(100, 1, 0.40)
 )
 CleanEasy::pairwise_metrics(df)
 
