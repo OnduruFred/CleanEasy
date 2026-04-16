@@ -1,7 +1,7 @@
 Package: CleanEasy
 Type: Package
 Title: Clean your data set with Ease
-Version: 1.1.2
+Version: 2.1.1
 Author: Dr.Fredrick Omondi Onduru
 Maintainer: The package maintainer <fredrickonduru@gmail.com>
 Description: This package is designed to streamline complex data workflows by enabling users to run multiple scripts, load and manage diverse datasets, and retrieve data directly from REDCap using API integration. It also supports efficient data cleaning and merging across sources, culminating in the generation of clear, insightful visualizations to aid analysis and reporting.
@@ -26,8 +26,13 @@ Imports:
     epitools, 
     scales,
     tibble,
-    openxlsx
+    openxlsx,
+    glmmTMB,
+    sandwich,
+    gtsummary
 RoxygenNote: 7.3.3
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+URL: https://github.com/OnduruFred/CleanEasy
+BugReports: https://github.com/OnduruFred/CleanEasy/issues
